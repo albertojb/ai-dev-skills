@@ -11,6 +11,7 @@ Agent skills for building a product with AI agents when you are the only person 
   - **Fast lane:** for one small fix, it skips the planning step.
 
   Every run ends in one pull request into `dev`, with a "needs you" list of things only you can test. You merge it. It never touches your live branch (`main` or `master`) unless you ask for a release, and then it confirms twice.
+- **aj-design** (run when building or reviewing any UI): removes AI design slop (eyebrow labels, chip clutter, mixed fonts, gradient text, glow, card grids, emoji icons) and keeps the page beautiful. Three modes: Direction (pick a look from real references: three options, then three variants, then a live tweak panel), De-slop (fix an existing page), and Finish check (before shipping). Comes with a script that catches the common slop automatically.
 - **skills/engineering/** (grilling suite by Matt Pocock): copies of interview skills that stress-test a plan before building. Install them from [mattpocock/skills](https://github.com/mattpocock/skills) instead, so you get his updates.
 
 ## How they fit with trust-pyramid
@@ -22,7 +23,8 @@ The three skills work together like this:
 1. **Kickoff.** `seed-project-charter` sets the goal and the success number, and creates one "check everything" command. If trust-pyramid is installed, its Audit mode sets that command up.
 2. **Building.** `loopy-dev-cycle` runs that command after every piece and collects proof. The automatic checks do most of the reviewing, so a second AI reviewer is only used for risky work (payments, logins, user data). This keeps runs cheap.
 3. **Learning.** When the AI repeats a mistake, trust-pyramid's Correction mode adds a check for it, so the next run cannot make it again.
-4. **Stepping away.** Autonomous mode only runs when the check command exists, because nothing else would catch mistakes while you are gone.
+4. **Design.** For anything users see, loopy uses aj-design: Direction mode for a new look, a Finish check on each UI piece, and its design guards inside the check command.
+5. **Stepping away.** Autonomous mode only runs when the check command exists, because nothing else would catch mistakes while you are gone.
 
 Without trust-pyramid, loopy still works. It just needs some check command, which the kickoff creates.
 
@@ -35,6 +37,7 @@ Without trust-pyramid, loopy still works. It just needs some check command, whic
 | `/specs` | What "done" means for the current piece of work. | kickoff, then per epic |
 | `STATUS.md` | Short log: what landed, decisions, where the next run starts. | loopy, after each merge |
 | `FEATURES.md` | Each feature, how to reach it, what correct looks like. | kickoff, loopy |
+| `DESIGN.md` | The chosen look in 30 lines max: fonts, colors, radius, spacing, guardrails. | aj-design |
 | `RUN.md` | Live state of a run in progress (lets it resume after a crash). Removed before the PR. | loopy |
 | `proof/` | Screenshots and outputs. Never committed. | loopy |
 
@@ -43,13 +46,13 @@ Without trust-pyramid, loopy still works. It just needs some check command, whic
 **Any agent, one command** (needs Node):
 
 ```
-npx skills add albertojb/ai-dev-skills --skill loopy-dev-cycle --skill seed-project-charter
+npx skills add albertojb/ai-dev-skills --skill loopy-dev-cycle --skill seed-project-charter --skill aj-design
 npx skills add albertojb/trust-pyramid
 ```
 
 Update later with `npx skills update`. Or copy the folders by hand:
 
-**Claude Code:** copy each folder into `.claude/skills/` (per project) or `~/.claude/skills/` (global). Invoke with `/seed-project-charter` and `/loopy-dev-cycle`.
+**Claude Code:** copy each folder into `.claude/skills/` (per project) or `~/.claude/skills/` (global). Invoke with `/seed-project-charter`, `/loopy-dev-cycle`, and `/aj-design`.
 
 **GitHub Copilot CLI:** copy each folder into your Copilot skills directory. Run `/skills list` to confirm they loaded.
 
@@ -59,12 +62,13 @@ Update later with `npx skills update`. Or copy the folders by hand:
 
 ## License
 
-The two skills here (`seed-project-charter`, `loopy-dev-cycle`) are released under the MIT License, attribution preserved. See `LICENSE`. The grilling suite in `skills/engineering/` keeps its original author's license.
+The skills here (`seed-project-charter`, `loopy-dev-cycle`, `aj-design`) are released under the MIT License, attribution preserved. See `LICENSE`. The grilling suite in `skills/engineering/` keeps its original author's license.
 
 ## Credits
 
 - The cleanup checklist in `loopy-dev-cycle` was adapted from `code-degunker`, a code-review skill from Zo Computer Skills (https://www.zo.computer/skills/code-degunker). It is self-contained; no separate install needed.
 - The trust-pyramid pairing follows Lauren Tan's ([@poteto](https://github.com/poteto)) talk "All Code Is Slop (Except Mine)": https://www.youtube.com/watch?v=O_zcc6Xl12g
+- `aj-design` is rewritten from: impeccable by Paul Bakaus (https://github.com/pbakaus/impeccable, Apache 2.0); Chase AI's "Turn Claude Into A Design GENIUS In 3 Simple Steps" (https://www.youtube.com/watch?v=7FU98O0JLHs); Griffin Wooldridge's "UI Libraries for Claude Code (Ban the AI Look)" (https://www.youtube.com/watch?v=zsCGS-Yzjnw); and Emil Kowalski's skills (https://github.com/emilkowalski/skills, MIT). No text copied.
 - The grilling suite is by Matt Pocock (https://github.com/mattpocock/skills).
 
 ## Notes

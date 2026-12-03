@@ -72,6 +72,7 @@ Loopy's autonomous mode needs one command that checks everything. Set it up now:
 - Otherwise create `scripts/check` that runs whatever lint, type check, and tests the stack has (a stub that runs the linter is fine for an empty repo). Show me the file.
 - Add `proof/` to `.gitignore` (loopy saves screenshots and outputs there; they are never committed).
 - If the project has a user interface, create `FEATURES.md`: one line per user-visible feature, how to reach it, what correct looks like. Empty with a header is fine for a new project.
+- If the project has a user interface and the aj-design skill is installed, copy its `references/design-guards.sh` to `scripts/design-guards.sh` and call it from the check command. Leave DESIGN.md for loopy's first UI piece (aj-design Direction mode).
 - If the trust-pyramid skill is installed, run its Audit mode instead; it covers all of the above.
 
 # Step 4: Set up the branch model (after artifacts, if a git remote exists)
