@@ -54,7 +54,9 @@ Update later with `npx skills update`. Or copy the folders by hand:
 
 **Claude Code:** copy each folder into `.claude/skills/` (per project) or `~/.claude/skills/` (global). Invoke with `/seed-project-charter`, `/loopy-dev-cycle`, and `/aj-design`.
 
-**GitHub Copilot CLI:** copy each folder into your Copilot skills directory. Run `/skills list` to confirm they loaded.
+**GitHub Copilot CLI:** copy each folder into `~/.copilot/skills/` (personal, all projects; on Windows `%USERPROFILE%\.copilot\skills\`) or `.github/skills/` (one repo). In a session, run `/skills reload`, then `/skills list` to confirm.
+
+**Windows notes:** the check scripts (`design-guards.sh`, trust-pyramid's `guards.sh`) are bash scripts. Run them with Git Bash, which comes with Git for Windows. They also need ripgrep (`rg`). Loopy uses the `gh` CLI, logged in to the account that owns the repo.
 
 **Zo Computer:** copy each folder into `Skills/`.
 
