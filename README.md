@@ -11,7 +11,7 @@ Agent skills for building a product with AI agents when you are the only person 
   - **Fast lane:** for one small fix, it skips the planning step.
 
   Every run ends in one pull request into `dev`, with a "needs you" list of things only you can test. You merge it. It never touches your live branch (`main` or `master`) unless you ask for a release, and then it confirms twice.
-- **skills/engineering/** (grilling suite by Matt Pocock): interview skills to stress-test a plan before building. See that folder.
+- **skills/engineering/** (grilling suite by Matt Pocock): copies of interview skills that stress-test a plan before building. Install them from [mattpocock/skills](https://github.com/mattpocock/skills) instead, so you get his updates.
 
 ## How they fit with trust-pyramid
 
@@ -39,6 +39,15 @@ Without trust-pyramid, loopy still works. It just needs some check command, whic
 | `proof/` | Screenshots and outputs. Never committed. | loopy |
 
 ## Install
+
+**Any agent, one command** (needs Node):
+
+```
+npx skills add albertojb/ai-dev-skills --skill loopy-dev-cycle --skill seed-project-charter
+npx skills add albertojb/trust-pyramid
+```
+
+Update later with `npx skills update`. Or copy the folders by hand:
 
 **Claude Code:** copy each folder into `.claude/skills/` (per project) or `~/.claude/skills/` (global). Invoke with `/seed-project-charter` and `/loopy-dev-cycle`.
 
