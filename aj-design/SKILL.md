@@ -1,6 +1,6 @@
 ---
 name: aj-design
-description: Remove AI design slop from a user interface and keep it beautiful. Use when building a new page or app screen, when a UI looks generic or "AI-made", when reviewing UI an agent produced, or before shipping any UI change. Bans the usual tells (eyebrow labels, chip and badge clutter, mixed fonts, gradient text, glow, card grids, emoji icons), picks one direction from real references instead of one-shotting, and turns the bans into automatic checks. Built for solo builders: short, cheap to run, works with any agent.
+description: Remove AI design slop from a user interface and keep it beautiful. Use when building a new page or app screen, when a UI looks generic or "AI-made", when reviewing UI an agent produced, or before shipping any UI change. Bans the usual tells (eyebrow labels, chip and badge clutter, mixed fonts, gradient text, glow, card grids, emoji icons), picks one direction from real references instead of one-shotting, and turns the bans into automatic checks. Built for solo builders. Short, cheap to run, works with any agent.
 license: MIT
 compatibility: Tool-agnostic. Needs read, edit, shell, and a way to screenshot a page (any headless browser). Works with Claude Code, Copilot CLI, Zo, or pasted into any agent's instructions.
 metadata:
